@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Reword</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#3490de;font-family:sans-serif;padding:16px 16px 80px 16px;max-width:480px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(102,57,166,0.3);margin-bottom:20px}
+.header h1{font-size:24px;font-weight:300;color:#3490de}
+.premium-badge{background:linear-gradient(135deg,#6639a6,#3490de);color:#000;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.stat-card{background:rgba(102,57,166,0.1);border:1px solid #6639a6;border-radius:16px;padding:16px;margin-bottom:20px}
+.stat-label{color:#6639a6;font-size:14px;opacity:0.7}
+.stat-value{color:#3490de;font-size:28px;font-weight:300;margin-top:4px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.info-item{background:rgba(102,57,166,0.05);padding:12px;border-radius:12px;border:1px solid rgba(102,57,166,0.2)}
+.info-label{display:block;font-size:12px;color:#6639a6;opacity:0.7}
+.info-value{display:block;font-size:16px;color:#3490de;margin-top:4px}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.stat-box{background:rgba(102,57,166,0.05);padding:12px;border-radius:12px;text-align:center;border:1px solid rgba(102,57,166,0.2)}
+.stat-number{display:block;font-size:24px;color:#3490de;font-weight:300}
+.stat-desc{display:block;font-size:10px;color:#6639a6;opacity:0.7;margin-top:4px}
+.features{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.feature-card{background:rgba(102,57,166,0.05);border:1px solid #6639a6;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px}
+.feature-text{color:#3490de;font-size:16px;font-weight:500}
+.feature-sub{color:#6639a6;font-size:12px;opacity:0.7}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #6639a6;display:flex;justify-content:space-around;padding:12px 0;max-width:480px;margin:0 auto}
+.nav-btn{background:transparent;border:none;color:#6639a6;font-size:16px;padding:8px 20px;border-radius:20px;cursor:pointer}
+.nav-btn.active{color:#3490de;background:rgba(102,57,166,0.2)}
+.stats{display:flex;flex-direction:column;align-items:center;margin-bottom:30px}
+.repeat-btn{background:transparent;border:2px solid #6639a6;color:#3490de;padding:12px 40px;border-radius:30px;font-size:18px;cursor:pointer;width:100%;max-width:300px}
+.progress-text{color:#3490de;font-size:16px;margin-top:15px;opacity:0.8}
+#repeatedCount{font-weight:bold;color:#6639a6}
+.card{background:rgba(102,57,166,0.1);border:2px solid #6639a6;border-radius:20px;padding:30px 20px;margin:20px 0 30px 0;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.level{color:#6639a6;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;opacity:0.7}
+.word{color:#3490de;font-size:32px;font-weight:500;text-align:center;margin:20px 0 10px 0}
+.translation{color:#6639a6;font-size:24px;text-align:center;margin-bottom:30px;opacity:0.9}
+.buttons{display:flex;flex-direction:column;width:100%;gap:12px;margin-top:10px}
+.remember-btn,.forget-btn{border:none;padding:14px 20px;border-radius:30px;font-size:16px;cursor:pointer;font-weight:500;width:100%}
+.remember-btn{background:#6639a6;color:#000}
+.remember-btn:active{opacity:0.6}
+.forget-btn{background:transparent;border:2px solid #6639a6;color:#3490de}
+.forget-btn:active{background:#6639a6;opacity:0.3}
+.footer{display:flex;justify-content:center;margin:20px 0}
+.load-btn{background:transparent;border:1px solid #6639a6;color:#3490de;padding:10px 25px;border-radius:20px;font-size:14px;cursor:pointer;opacity:0.6}
+.load-btn:active{opacity:1;background:#6639a6}
+.categories{padding:10px 0 20px 0}
+.category-section{margin-bottom:24px}
+.category-title{color:#6639a6;font-size:16px;font-weight:500;margin-bottom:12px;border-bottom:1px solid rgba(102,57,166,0.3);padding-bottom:8px}
+.category-item{color:#3490de;padding:12px 16px;border-radius:12px;margin-bottom:8px;background:rgba(102,57,166,0.05);border:1px solid rgba(102,57,166,0.2);display:flex;justify-content:space-between}
+.count{color:#6639a6;font-size:12px;opacity:0.7}
+.save-btn{background:#6639a6;color:#000;border:none;padding:14px 40px;border-radius:30px;font-size:18px;cursor:pointer;width:100%;margin-top:20px;font-weight:500}
+.menu-card{background:rgba(102,57,166,0.05);border:1px solid #6639a6;border-radius:16px;padding:16px;margin-bottom:16px}
+.menu-card h3{color:#3490de;font-weight:400;font-size:18px;margin-bottom:12px}
+.menu-item{color:#3490de;padding:8px 0;font-size:14px;border-bottom:1px solid rgba(102,57,166,0.1)}
+.menu-item.highlight{color:#6639a6;font-weight:500}
+.menu-sub{color:#6639a6;font-size:12px;padding:4px 0 12px 0;opacity:0.7}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="mainScreen">
+<div class="header"><h1>Reword</h1><div class="premium-badge">-50% PREMIUM</div></div>
+<div class="stat-card"><div class="stat-label">Выучено сегодня</div><div class="stat-value"><span id="todayLearned">5</span>/10</div></div>
+<div class="info-grid"><div class="info-item"><span class="info-label">Изучается сейчас:</span><span class="info-value" id="currentLearning">1 новое слово</span></div><div class="info-item"><span class="info-label">Всего:</span><span class="info-value">7 дней</span></div></div>
+<div class="stats-row"><div class="stat-box"><span class="stat-number" id="newWordsCount">5</span><span class="stat-desc">Выучено новых</span></div><div class="stat-box"><span class="stat-number" id="repeatedWordsCount">0</span><span class="stat-desc">Повторено</span></div><div class="stat-box"><span class="stat-number" id="knownWordsCount">7</span><span class="stat-desc">Уже известные</span></div></div>
+<div class="features"><div class="feature-card"><div class="feature-text">📖 Листайте мемы на английском</div></div><div class="feature-card"><div class="feature-text">📚 Читайте книги в оригинале</div></div></div>
+<div class="bottom-nav"><button class="nav-btn active" onclick="showScreen('learn')">Учить</button><button class="nav-btn" onclick="showScreen('dictionary')">Словарь</button><button class="nav-btn" onclick="showScreen('menu')">Меню</button></div>
+</div>
+
+<div id="learnScreen" style="display:none">
+<div class="header"><h1>Учить новые слова</h1></div>
+<div class="stats"><button class="repeat-btn" onclick="repeatWords()">Повторить слова</button><div class="progress-text">Повторено <span id="repeatedCount">0</span> слов</div></div>
+<div class="card"><div class="level" id="levelDisplay">Oxford 3000 - A1</div><div class="word" id="wordDisplay">богатый</div><div class="translation" id="translationDisplay">rich</div>
+<div class="buttons"><button class="remember-btn" onclick="rememberWord()">Я вспомнил это слово</button><button class="forget-btn" onclick="forgetWord()">Я не вспомнил это слово</button></div></div>
+<div class="footer"><button class="load-btn" onclick="loadCustomDict()">📂 Загрузить словарь</button></div>
+<div class="bottom-nav"><button class="nav-btn active" onclick="showScreen('learn')">Учить</button><button class="nav-btn" onclick="showScreen('dictionary')">Словарь</button><button class="nav-btn" onclick="showScreen('menu')">Меню</button></div>
+</div>
+
+<div id="dictionaryScreen" style="display:none">
+<div class="header"><h1>Выбор категорий</h1></div>
+<div class="categories"><div class="category-section"><div class="category-title">Свои слова</div><div class="category-item">New General Service List</div><div class="category-item active">Oxford 3000 & 5000</div></div>
+<div class="category-section"><div class="category-title">Категории</div><div class="category-item">Анатомия <span class="count">130 слов</span></div><div class="category-item">Археология <span class="count">71 слово</span></div><div class="category-item">Архитектура <span class="count">74 слова</span></div><div class="category-item">Базовые глаголы <span class="count">563 слова</span></div><div class="category-item">Бизнес <span class="count">417 слов</span></div><div class="category-item">Внешность <span class="count">121 слово</span></div><div class="category-item">Военное дело <span class="count">123 слова</span></div></div>
+<button class="save-btn" onclick="Android.showToast('Категории сохранены')">Сохранить</button></div>
+<div class="bottom-nav"><button class="nav-btn" onclick="showScreen('learn')">Учить</button><button class="nav-btn active" onclick="showScreen('dictionary')">Словарь</button><button class="nav-btn" onclick="showScreen('menu')">Меню</button></div>
+</div>
+
+<div id="menuScreen" style="display:none">
+<div class="header"><h1>Reword</h1><div class="premium-badge">-50% PREMIUM</div></div>
+<div class="menu-card"><h3>Интервальное повторение</h3><div class="menu-item">Выбрано 3 категории</div><div class="menu-item">- 3000 A1</div><div class="menu-item">- 3000 Б2</div></div>
+<div class="menu-card"><div class="menu-item highlight">Учить новые слова</div><div class="menu-sub">Выучено сегодня: <span id="menuTodayLearned">5</span> из 10</div><div class="menu-item highlight">Повторить слова</div><div class="menu-sub">Слов для повторения: <span id="menuRepeatCount">5</span></div><div class="menu-item highlight">Смешанный режим</div><div class="menu-sub">Будут появляться новые слова и слова для повторения</div></div>
+<div class="menu-card"><h3>Дополнительные режимы</h3><div class="menu-item">Пролистать слова</div><div class="menu-item">Автоматический режим</div></div>
+<div class="bottom-nav"><button class="nav-btn" onclick="showScreen('learn')">Учить</button><button class="nav-btn" onclick="showScreen('dictionary')">Словарь</button><button class="nav-btn active" onclick="showScreen('menu')">Меню</button></div>
+</div>
+</div>
+<script>
+let words=[],currentIndex=0,repeatedCount=0,progress={};
+function loadDefaultWords(){try{const json=Android.loadWordsJson();words=JSON.parse(json);if(words.length>0){shuffleArray(words);loadProgress();showWord();updateStats()}}catch(e){}}
+function loadCustomWords(jsonData){try{const parsed=JSON.parse(jsonData);if(Array.isArray(parsed)&&parsed.length>0){words=parsed;currentIndex=0;repeatedCount=0;shuffleArray(words);document.getElementById('repeatedCount').textContent='0';showWord();updateStats();Android.showToast('Загружено '+words.length+' слов')}}catch(e){Android.showToast('Ошибка JSON')}}
+function loadCustomDict(){Android.openFilePicker()}
+function showWord(){if(words.length===0){document.getElementById('wordDisplay').textContent='Слова закончились!';document.getElementById('translationDisplay').textContent='🎉';return}if(currentIndex>=words.length){document.getElementById('wordDisplay').textContent='Все слова изучены!';document.getElementById('translationDisplay').textContent='🌟 Отлично!';return}const w=words[currentIndex];document.getElementById('wordDisplay').textContent=w.translation||w.word;document.getElementById('translationDisplay').textContent=w.word||w.translation;document.getElementById('levelDisplay').textContent=w.level||'Oxford 3000 - A1'}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+function rememberWord(){if(currentIndex<words.length){repeatedCount++;document.getElementById('repeatedCount').textContent=repeatedCount;progress[words[currentIndex].word]=true;saveProgress();currentIndex++;showWord();updateStats()}}
+function forgetWord(){if(currentIndex<words.length){const w=words.splice(currentIndex,1)[0];words.push(w);showWord();updateStats()}}
+function repeatWords(){if(words.length===0){Android.showToast('Нет слов');return}currentIndex=0;repeatedCount=0;document.getElementById('repeatedCount').textContent='0';shuffleArray(words);showWord();updateStats()}
+function saveProgress(){Android.saveData('progress',JSON.stringify(progress));Android.saveData('words',JSON.stringify(words));Android.saveData('repeatedCount',String(repeatedCount));Android.saveData('currentIndex',String(currentIndex))}
+function loadProgress(){const p=Android.loadData('progress'),w=Android.loadData('words'),r=Android.loadData('repeatedCount'),i=Android.loadData('currentIndex');try{if(p)progress=JSON.parse(p);if(w&&w!=='[]'){const sw=JSON.parse(w);if(sw.length>0)words=sw}if(r)repeatedCount=parseInt(r)||0;if(i)currentIndex=parseInt(i)||0;document.getElementById('repeatedCount').textContent=repeatedCount}catch(e){}}
+function updateStats(){let l=0;for(let k in progress)if(progress[k])l++;document.getElementById('todayLearned').textContent=Math.min(l,10);document.getElementById('newWordsCount').textContent=l;document.getElementById('repeatedWordsCount').textContent=repeatedCount;document.getElementById('knownWordsCount').textContent=Math.max(0,words.length-l);document.getElementById('menuTodayLearned').textContent=Math.min(l,10);document.getElementById('menuRepeatCount').textContent=Math.min(repeatedCount,10)}
+function showScreen(s){document.getElementById('mainScreen').style.display='none';document.getElementById('learnScreen').style.display='none';document.getElementById('dictionaryScreen').style.display='none';document.getElementById('menuScreen').style.display='none';if(s==='learn')document.getElementById('learnScreen').style.display='block';else if(s==='dictionary')document.getElementById('dictionaryScreen').style.display='block';else if(s==='menu')document.getElementById('menuScreen').style.display='block';else document.getElementById('mainScreen').style.display='block';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>{if(b.textContent.trim()==='Учить'&&s==='learn')b.classList.add('active');if(b.textContent.trim()==='Словарь'&&s==='dictionary')b.classList.add('active');if(b.textContent.trim()==='Меню'&&s==='menu')b.classList.add('active')})}
+document.addEventListener('DOMContentLoaded',loadDefaultWords);
+</script>
+</body>
+</html>
