@@ -19,11 +19,15 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        
+
         webView = findViewById(R.id.webView);
         webView.getSettings().setJavaScriptEnabled(true);
+        webView.getSettings().setAllowFileAccess(true);
+        webView.getSettings().setAllowContentAccess(true);
+        webView.getSettings().setDomStorageEnabled(true);
         webView.setWebViewClient(new WebViewClient());
         webView.addJavascriptInterface(new WebAppInterface(), "Android");
+
         webView.loadUrl("file:///android_asset/index.html");
     }
 
@@ -44,6 +48,7 @@ public class MainActivity extends Activity {
                     sb.append(line);
                 }
                 reader.close();
+                is.close();
                 return sb.toString();
             } catch (Exception e) {
                 return "[]";
